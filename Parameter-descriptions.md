@@ -1,4 +1,4 @@
-# Description of Parameters for Tracking via Optical Flow algorithm
+
 These are the parameters that you specify in the CSV file of parameters.
 
 ## Movie Info
