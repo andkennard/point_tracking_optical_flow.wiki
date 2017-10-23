@@ -7,7 +7,7 @@ I also put some work into making the algorithm generate good logs/documentation 
 
 ## Requirements
 * MATLAB with the Image Processing Toolbox: it runs fine on 2014b. I haven't tested on older versions but I think it should be compatible with a few previous versions as well.
-* Bio-Formats plugin for MATLAB (`bfmatlab`): Can be downloaded from [here](http://downloads.openmicroscopy.org/bio-formats/); just choose the version you want to download, go in the `artifacts` subdirectory and download `bfmatlab.zip` (not `.zip.sha` or `.zip.md5`). The image movies that you use should also be compatible with being imported using Bio-Formats.
+* Bio-Formats plugin for MATLAB (`bfmatlab`): Can be downloaded from [here](https://www.openmicroscopy.org/bio-formats/downloads/).The image movies that you use should also be compatible with being imported using Bio-Formats.
 
 ## Installation
 1. Clone the repository or download all the files into the directory of choice
@@ -15,8 +15,17 @@ I also put some work into making the algorithm generate good logs/documentation 
 3. The tracking should be ready to use!
 
 ## Basic Usage
-1. Set up a CSV file of your parameters and the filenames of the files you want to track. There is an example CSV file in the `parameter_files` directory of this repository. You may also want to look at this page to see descriptions for each of the files.
-2. Check the settings for running the algorithm. These are defined in the `initializeSettings.m` file in the main directory of the repository. This includes stuff like the filepath to the parameters CSV file you just set up, as well as things like customizing the plotting of tracking results etc. A lot of these settings you can comment out for now. When you have edited `initializeSettings.m` to your liking you can run it in MATLAB, e.g.  
+1. Set up a CSV file of your parameters and the filenames of the files you want to track. Check out  
+[this page in the wiki](https://github.com/andkennard/point_tracking_optical_flow/wiki/Parameter-descriptions) 
+to see descriptions for each of the files.
+
+    There is an example CSV file in the `parameter_files` directory of this repository to use as a start.
+
+2. Check the settings for running the algorithm. These are defined in the `initializeSettings.m` file in the main directory of the repository. This includes stuff like the filepath to the parameters CSV file you just set up, as well as things like customizing the plotting of tracking results etc. 
+
+    A lot of these settings you can comment out for now. To run on the example dataset, just leave it as-is.
+
+    Next in MATLAB run
 
         trackingSettings = initializeSettings();
     This creates a cell array `trackingSettings` with all the necessary settings.
@@ -27,14 +36,4 @@ I also put some work into making the algorithm generate good logs/documentation 
     The `trackingResultArray` is a cell array containing a `trackingResult` for each movie you ran the algorithm on. To get the coordinates for the 1st movie that you chose to track, type
         coordinateArray = trackingResultArray{1}.coordinateArray;
     The `coordinateArray` is a _M_ x _2N_ matrix, where _M_ is the number of points that were tracked at some point and _N_ is the number of frames in the movie. Each row contains the coordinates for a specific point _x1, y1, x2, y2, ..., xN, yN_. If a point was not tracked in a particular frame its coordinates in that frame are `NaN`. The units of the coordinate positions are pixels.
-4. Downstream analysis can then be performed on this `coordinateArray`.
-
-## Detailed description
-A `trackingResult` has several fields, described below. For most purposes the :
-    * `coordinateArray`: this is a _M_ x _2N_ matrix, where _M_ is the number of points that were tracked at some point and _N_ is the number of frames in the movie. Each row contains the coordinates for a specific point _x1, y1, x2, y2, ..., xN, yN_. If a point was not tracked in a particular frame its coordinates in that frame are `NaN`. 
-    * `Params` is a struct of the parameters set for that particular movie and run of the algorithm.
-    * `finalFrame` is the last frame to be tracked in the movie (you may wish to make this shorter than the end of the movie for testing purposes).
-    * `reader` is the Bio-Formats BFReader object used to load in the images.
-    * `TrackedPointStruct`: is a struct array with _N_ elements, where _N_ is the number of frames in the movie. Each frame has
-    * Two
-    * Three
+4. Downstream analysis can then be performed on this `coordinateArray`. There is other information stored in the `trackingResult` which is described [elsewhere on this wiki](https://github.com/andkennard/point_tracking_optical_flow/wiki/Detailed-output-specification).
